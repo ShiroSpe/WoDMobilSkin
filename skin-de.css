@@ -3211,7 +3211,7 @@ html, body {
         padding: 2px 2px !important;
         padding-bottom: 26px !important;
         box-sizing: border-box !important;
-        min-height: 68px !important;
+        min-height: 62px !important;
         position: relative !important;
     }
 
@@ -3229,7 +3229,7 @@ html, body {
         display: inline-flex !important;
         align-items: center !important;
         font-family: Arial, sans-serif !important;
-        font-size: 15px !important;
+        font-size: 11px !important;
         font-weight: bold !important;
         color: #f1cf7a !important;
         white-space: nowrap !important;
@@ -3256,7 +3256,7 @@ html, body {
     .gadget.diamonds, .gadget.tombola, .gadget.clock {
         display: inline-flex !important;
         align-items: center !important;
-        font-size: 15px !important;
+        font-size: 11px !important;
         font-weight: bold !important;
         color: #ffd700 !important;
     }
@@ -3271,7 +3271,7 @@ html, body {
     #clock {
         color: #ffffff !important;
         font-family: monospace !important;
-        font-size: 15px !important;
+        font-size: 12px !important;
         padding-left: 5px !important;
         border-left: 1px solid #44321d !important;
     }
@@ -3377,35 +3377,44 @@ html, body {
         width: 100% !important;
     }
 
-    /* ========================================================================
-     * 3. RECHTER TEIL & AUFKLAPPBARER "HELD"-BUTTON
+/* ========================================================================
+     * 3. RECHTER TEIL & FIXierter "HELD"-BUTTON UNTEN RECHTS
      * ======================================================================== */
     #gadgettable-right-td {
         position: fixed !important;
         top: 0 !important;
         right: 0 !important;
-        width: 250px !important;
+        width: 280px !important;
         height: 100vh !important;
         z-index: 10000 !important;
         background: #15110d url(images/page/dialog-background.png) repeat-y !important;
         border-left: 3px ridge #f0a015 !important;
         box-shadow: -6px 0 25px rgba(0,0,0,0.9) !important;
-        transform: translateX(300px) !important; /* Exakt um die eigene Breite nach rechts */
+        transform: translateX(100%) !important;
         transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
         overflow-y: auto !important;
         box-sizing: border-box !important;
         padding: 85px 10px 100px 10px !important;
     }
 
-    /* Der goldene "HELD"-Button (dockt an der linken Außenkante des Drawers an) */
+    #gadgettable-right-td.open,
+    #gadgettable-right-td:focus-within {
+        transform: translateX(0) !important;
+    }
+
     #gadgettable-right-td::after {
+        display: none !important;
+    }
+
+/* Der echte HELD-Button unten rechts über der Leiste */
+    body::before {
         content: "HELD" !important;
-        position: fixed;
-        top: 70px;
-        right: 270px;
-        width: 62px;
-        height: 38px;
-        line-height: 38px;
+        position: fixed !important;
+        bottom: 56px !important;
+        right: 12px !important;
+        width: 72px !important;
+        height: 36px !important;
+        line-height: 36px !important;
         text-align: center !important;
         background: linear-gradient(180deg, #c4861b 0%, #87550f 100%) !important;
         color: #ffffff !important;
@@ -3414,18 +3423,11 @@ html, body {
         font-size: 13px !important;
         letter-spacing: 1px !important;
         border: 2px solid #ffd700 !important;
-        border-right: none !important;
-        border-radius: 6px 0 0 6px !important;
-        box-shadow: -3px 3px 10px rgba(0, 0, 0, 0.7) !important;
+        border-radius: 6px !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85) !important;
         cursor: pointer !important;
+        z-index: 10005 !important;
         pointer-events: auto !important;
-    }
-
-    /* Öffnet den Drawer beim Antippen / Hover */
-    #gadgettable-right-td:hover,
-    #gadgettable-right-td:focus-within,
-    #gadgettable-right-td:active {
-        transform: translateX(0) !important;
     }
 
     /* ========================================================================
@@ -3563,6 +3565,7 @@ html, body {
             repeat !important;
 
         border: none !important;
+      }
 
     .menu-vertical .menu-1 > .menu-1-caption:active,
     .menu-vertical .menu-1.open > .menu-1-caption,
@@ -3576,16 +3579,16 @@ html, body {
     .menu-between,
     .menu-1-separator {
         display: none !important;
-    }
+   }
 
 /* Beschriftung der 7 Haupt-Buttons */
-    .menu-vertical .menu-1:nth-child(1) > .menu-1-caption::after { content: "AKTUELLES"; }
+    .menu-vertical .menu-1:nth-child(1) > .menu-1-caption::after { content: "AKTUELL"; }
     .menu-vertical .menu-1:nth-child(3) > .menu-1-caption::after { content: "HELD"; }
-    .menu-vertical .menu-1:nth-child(5) > .menu-1-caption::after { content: "AUSRÜSTUNG"; }
+    .menu-vertical .menu-1:nth-child(5) > .menu-1-caption::after { content: "ITEMS"; }
     .menu-vertical .menu-1:nth-child(7) > .menu-1-caption::after { content: "KÄMPFE"; }
     .menu-vertical .menu-1:nth-child(9) > .menu-1-caption::after { content: "HANDEL"; }
     .menu-vertical .menu-1:nth-child(12) > .menu-1-caption::after { content: "FORUM"; }
-    .menu-vertical .menu-1:nth-child(14) > .menu-1-caption::after { content: "WEITERES"; }
+    .menu-vertical .menu-1:nth-child(14) > .menu-1-caption::after { content: "WEITERE"; }
 
     /* Wenn "WEITERES" aktiv/getippt ist: Blendet auch die Submenüs von Account, Empfehlen & Beenden mit ein */
     .menu-vertical .menu-1:nth-child(14):hover ~ .menu-1 > .menu-1-body,
@@ -3629,7 +3632,7 @@ html, body {
         padding: 4px 6px !important;
         margin: 0 !important;
         
-        background: #0f0d0a url(images/page/gadget-head-background.png) repeat !important;
+        background: #0f0d0a !important;
         border-top: 2px groove #a07228 !important;
         border-bottom: 1px solid #000000 !important;
         box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.85) !important;
